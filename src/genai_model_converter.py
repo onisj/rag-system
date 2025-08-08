@@ -122,34 +122,60 @@ class GenAIModelConverter:
 
     def _check_hardware_compatibility(self) -> list:
         """
-        Check available hardware for model inference.
+        Check available hardware for inference using OpenVINO and PyTorch.
 
         Returns:
-            list: List of available device strings (e.g., ["GPU", "CPU"])
+            list: List of available device strings (e.g., ['GPU.0', 'GPU.1', 'CPU'])
 
         Raises:
-            RuntimeError: If no compatible devices are found
+            RuntimeError: If no compatible devices are found or detection fails
         """
         try:
             devices = []
-            if torch.cuda.is_available():
-                gpu_name = torch.cuda.get_device_name(0)
-                devices.append("GPU")
-                logger.info(f"GPU detected: {gpu_name}")
-                console.print(f"GPU detected: {gpu_name}", style="green")
-            devices.append("CPU")
-            logger.info("CPU available for inference")
-            console.print("CPU available for inference", style="green")
-
+            try:
+                from openvino import Core
+                core = Core()
+                ov_devices = core.available_devices
+                gpu_count = 0
+                for device in ov_devices:
+                    if device.startswith("GPU"):
+                        device_name = core.get_property(device, "FULL_DEVICE_NAME")
+                        device_id = f"GPU.{gpu_count}"
+                        devices.append(device_id)
+                        gpu_count += 1
+                        logger.info(f"OpenVINO GPU detected: {device_name} ({device_id})")
+                        console.print(f"OpenVINO GPU detected: {device_name} ({device_id})", style="green")
+                    elif device == "CPU":
+                        devices.append(device)
+                        logger.info("CPU available for inference")
+                        console.print("CPU available for inference", style="green")
+            except ImportError as e:
+                logger.warning(f"OpenVINO not installed: {e}. Falling back to PyTorch CUDA detection.")
+                console.print(f"OpenVINO not installed: {e}. Falling back to PyTorch CUDA detection.", style="yellow")
+            try:
+                import torch
+                if torch.cuda.is_available():
+                    gpu_name = torch.cuda.get_device_name(0)
+                    device_id = f"GPU.{gpu_count}"
+                    if device_id not in devices:
+                        devices.append(device_id)
+                        logger.info(f"PyTorch CUDA GPU detected: {gpu_name} ({device_id})")
+                        console.print(f"PyTorch CUDA GPU detected: {gpu_name} ({device_id})", style="green")
+            except ImportError as e:
+                logger.warning(f"PyTorch not installed: {e}. Skipping CUDA detection.")
+                console.print(f"PyTorch not installed: {e}. Skipping CUDA detection.", style="yellow")
+            except Exception as e:
+                logger.warning(f"PyTorch CUDA detection failed: {e}. Skipping CUDA detection.")
+                console.print(f"PyTorch CUDA detection failed: {e}. Skipping CUDA detection.", style="yellow")
             if not devices:
                 raise RuntimeError("No compatible devices found for inference")
-
             return devices
 
         except Exception as e:
             logger.error(f"Hardware compatibility check failed: {e}")
             console.print(f"Hardware compatibility check failed: {e}", style="red")
             raise RuntimeError(f"Hardware compatibility check failed: {e}")
+
 
     def _authenticate_huggingface(self) -> bool:
         """
@@ -187,27 +213,44 @@ class GenAIModelConverter:
             Tuple[AutoModelForCausalLM, AutoTokenizer]: Model and tokenizer
         """
         try:
-            logger.info(f"Downloading model: {self.model_name}")
-            console.print(f"Downloading model: {self.model_name}", style="blue")
+            logger.info(f"Checking model availability: {self.model_name}")
+            console.print(f"Checking model availability: {self.model_name}", style="blue")
             
             # Check if we have a local model path
             local_model_path = Path(f"./models/{self.model_name.split('/')[-1]}")
-            if skip_if_exists and local_model_path.exists():
-                logger.info(f"Using local model at: {local_model_path}")
-                console.print(f"Using local model at: {local_model_path}", style="green")
-                model = AutoModelForCausalLM.from_pretrained(
-                    str(local_model_path),
-                    torch_dtype=torch.float16,
-                    device_map="auto",
-                    trust_remote_code=True
-                )
-                tokenizer = AutoTokenizer.from_pretrained(
-                    str(local_model_path),
-                    trust_remote_code=True
-                )
-                return model, tokenizer
             
-            # Otherwise download from HuggingFace
+            # Check if local model exists and has required files
+            if local_model_path.exists():
+                # Check for essential model files
+                config_file = local_model_path / "config.json"
+                tokenizer_file = local_model_path / "tokenizer.json"
+                model_files = list(local_model_path.glob("*.safetensors")) + list(local_model_path.glob("*.bin"))
+                
+                if config_file.exists() and tokenizer_file.exists() and len(model_files) > 0:
+                    logger.info(f"Using existing local model at: {local_model_path}")
+                    console.print(f"Using existing local model at: {local_model_path}", style="green")
+                    console.print(f"   Found {len(model_files)} model files", style="dim")
+                    
+                    model = AutoModelForCausalLM.from_pretrained(
+                        str(local_model_path),
+                        torch_dtype=torch.float16,
+                        device_map="auto",
+                        trust_remote_code=True
+                    )
+                    tokenizer = AutoTokenizer.from_pretrained(
+                        str(local_model_path),
+                        trust_remote_code=True
+                    )
+                    return model, tokenizer
+                else:
+                    logger.warning(f"Local model directory exists but is incomplete: {local_model_path}")
+                    console.print(f"  Local model directory exists but is incomplete: {local_model_path}", style="yellow")
+                    console.print("   Will download from HuggingFace", style="dim")
+            
+            # Download from HuggingFace if local model doesn't exist or is incomplete
+            logger.info(f"Downloading model from HuggingFace: {self.model_name}")
+            console.print(f"Downloading model from HuggingFace: {self.model_name}", style="blue")
+            
             model = AutoModelForCausalLM.from_pretrained(
                 self.model_name,
                 torch_dtype=torch.float16,
@@ -219,8 +262,19 @@ class GenAIModelConverter:
                 trust_remote_code=True
             )
             
-            logger.info("Model download completed successfully")
-            console.print("Model download completed successfully", style="green")
+            # Save the model and tokenizer locally
+            logger.info(f"Saving model to local cache: {local_model_path}")
+            console.print(f"Saving model to local cache: {local_model_path}", style="blue")
+            
+            # Create the local directory
+            local_model_path.mkdir(parents=True, exist_ok=True)
+            
+            # Save model and tokenizer
+            model.save_pretrained(str(local_model_path))
+            tokenizer.save_pretrained(str(local_model_path))
+            
+            logger.info("Model download and local save completed successfully")
+            console.print("Model download and local save completed successfully", style="green")
             return model, tokenizer
             
         except Exception as e:
@@ -377,17 +431,20 @@ class GenAIModelConverter:
             if not self._validate_openvino_ir_format(model_path):
                 return False
 
-            # Try loading with OpenVINO GenAI
-            pipeline = ov_genai.LLMPipeline(str(model_path), "GPU")
+            # Try loading with OpenVINO GenAI on Intel GPU (GPU.0)
+            device = "GPU.0"  # Assumes Intel UHD Graphics is GPU.0
+            logger.info(f"Testing model on device: {device}")
+            console.print(f"Testing model on device: {device}", style="blue")
+            pipeline = ov_genai.LLMPipeline(str(model_path), device)
             result = pipeline.generate("Hello, how are you?", max_length=10)
 
-            logger.info("OpenVINO GenAI validation successful")
-            console.print("OpenVINO GenAI validation successful", style="green")
+            logger.info(f"OpenVINO GenAI validation successful on {device}")
+            console.print(f"OpenVINO GenAI validation successful on {device}", style="green")
             return True
 
         except Exception as e:
-            logger.error(f"GenAI validation failed: {e}")
-            console.print(f"GenAI validation failed: {e}", style="yellow")
+            logger.error(f"GenAI validation failed on {device}: {e}")
+            console.print(f"GenAI validation failed on {device}: {e}", style="yellow")
             return False
 
     def get_model_info(self) -> str:
