@@ -50,4 +50,4 @@ Version: 1.0.0
 
 __version__ = "1.0.0"
 __author__ = "Segun Oni"
-__description__ = "Complete RAG system for Procyon Guide queries" 
+__description__ = "Complete RAG system for question answering over PDF documents" 

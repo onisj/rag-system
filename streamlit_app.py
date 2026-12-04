@@ -755,7 +755,7 @@ def main():
         query = st.text_area(
             "Enter your question about the documents:",
             value=st.session_state.current_query,
-            placeholder="e.g., What is Procyon and what are its main features?",
+            placeholder="e.g., How much smaller is the INT4 model?",
             height=80,
             help="Type your question here and the AI will search through the documents to find relevant answers."
         )
@@ -899,11 +899,11 @@ def main():
         """, unsafe_allow_html=True)
         
         sample_queries = [
-            "What is Procyon and what are its main features?",
-            "How does the benchmark system work?",
-            "What are the different types of tests available?",
-            "How can I run Procyon benchmarks?",
-            "What industries does Procyon serve?"
+            "How much smaller is the INT4 model than FP16?",
+            "Did INT4 change accuracy compared with FP16?",
+            "What limits the speed-up on CPU?",
+            "Where do most of the errors come from?",
+            "Which dataset and model were used?"
         ]
         
         for i, sample_query in enumerate(sample_queries):
