@@ -1,0 +1,49 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 96/291 [00:00<00:00, 882.70it/s]Loading weights:  64%|██████▎   | 185/291 [00:00<00:00, 801.68it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1265.17it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/transformers/cache_utils.py:156: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if not self.is_initialized or self.keys.numel() == 0:
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/transformers/masking_utils.py:212: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/optimum/exporters/openvino/patching_utils.py:247: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  torch.tensor(0.0, device=mask.device, dtype=dtype),
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/optimum/exporters/openvino/patching_utils.py:248: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  torch.tensor(torch.finfo(torch.float16).min, device=mask.device, dtype=dtype),
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py:120: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  is_causal = q_length > 1 and attention_mask is None and is_causal
+Mixed-Precision assignment ━━━━━━━━━━━━━━━━━━━━ 100% 224/224 • 0:00:47 • 0:00:00
+INFO:nncf:Statistics of the bitwidth distribution:
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Weight compression mode  ┃ % all parameters (layers) ┃ % ratio-defining parameters (layers) ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ float                    │ 0% (1 / 227)              │ 0% (0 / 224)                         │
+├──────────────────────────┼───────────────────────────┼──────────────────────────────────────┤
+│ int8_asym, per-channel   │ 30% (70 / 227)            │ 20% (68 / 224)                       │
+├──────────────────────────┼───────────────────────────┼──────────────────────────────────────┤
+│ int4_asym, group size 64 │ 70% (156 / 227)           │ 80% (156 / 224)                      │
+└──────────────────────────┴───────────────────────────┴──────────────────────────────────────┘
+Applying data-free AWQ ━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 32/32 • 0:01:32 • 0:00:00
+Applying Weight Compression ━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% • 0:00:28 • 0:00:00
+	Command being timed: "optimum-cli export openvino -m hf/Llama-3.1-8B-Instruct --task text-generation-with-past --weight-format int4 --group-size 64 --ratio 0.8 --awq ir/int4"
+	User time (seconds): 132.54
+	System time (seconds): 85.96
+	Percent of CPU this job got: 73%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:57.93
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 28982740
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 59360
+	Minor (reclaiming a frame) page faults: 91590578
+	Voluntary context switches: 764362
+	Involuntary context switches: 30058
+	Swaps: 0
+	File system inputs: 65074208
+	File system outputs: 42264552
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

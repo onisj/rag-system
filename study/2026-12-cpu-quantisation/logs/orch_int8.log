@@ -1,0 +1,19 @@
+2026-12-04T09:02:00+00:00 START int8 free_disk=28G
+2026-12-04T09:02:00+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T09:02:00+00:00 export int8: optimum-cli export openvino -m hf/Llama-3.1-8B-Instruct --task text-generation-with-past --weight-format int8 ir/int8
+2026-12-04T09:05:03+00:00 export rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:02.98
+	Maximum resident set size (kbytes): 24271332
+2026-12-04T09:05:17+00:00 free_disk=21G after export
+2026-12-04T09:05:17+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T09:05:17+00:00 run int8 retrieved
+2026-12-04T09:45:04+00:00 run int8 retrieved rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 39:46.87
+	Maximum resident set size (kbytes): 16977400
+2026-12-04T09:45:04+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T09:45:04+00:00 run int8 oracle
+2026-12-04T10:06:40+00:00 run int8 oracle rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:36.68
+	Maximum resident set size (kbytes): 15877128
+2026-12-04T10:06:41+00:00 deleted ir/int8 free_disk=28G
+2026-12-04T10:06:41+00:00 DONE int8

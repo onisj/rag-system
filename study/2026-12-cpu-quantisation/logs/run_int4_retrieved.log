@@ -1,0 +1,94 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2230.89it/s]
+08:04:38 25/500 F1=61.43
+08:06:46 50/500 F1=69.79
+08:09:08 75/500 F1=70.25
+08:11:16 100/500 F1=67.29
+08:13:45 125/500 F1=68.94
+08:15:46 150/500 F1=67.00
+08:17:50 175/500 F1=66.98
+08:19:51 200/500 F1=66.08
+08:21:54 225/500 F1=66.35
+08:23:51 250/500 F1=67.51
+08:25:45 275/500 F1=66.70
+08:27:32 300/500 F1=65.86
+08:29:16 325/500 F1=66.87
+08:31:15 350/500 F1=67.29
+08:33:07 375/500 F1=67.28
+08:35:02 400/500 F1=67.95
+08:37:08 425/500 F1=67.96
+08:39:07 450/500 F1=67.66
+08:41:03 475/500 F1=68.35
+08:43:02 500/500 F1=67.66
+{
+  "precision": "int4",
+  "mode": "retrieved",
+  "model_dir": "/home/user/rag-precision/ir/int4",
+  "started": "2026-12-04T08:01:56+0000",
+  "finished": "2026-12-04T08:43:02+0000",
+  "limit": null,
+  "n": 500,
+  "em": 54.8,
+  "f1": 67.66037915089402,
+  "ttft_ms_median": 4007.0498046875,
+  "ttft_ms_p90": 5287.776025390625,
+  "decode_tok_s_median": 8.784019588634619,
+  "decode_tok_s_n": 500,
+  "n_single_token_outputs": 0,
+  "latency_ms_median": 4694.394175000014,
+  "latency_ms_p90": 6427.524072899922,
+  "latency_ms_mean": 4849.7780450260025,
+  "input_tokens_median": 562.5,
+  "generated_tokens_mean": 7.474,
+  "n_hit_max_new_tokens": 4,
+  "recall_at_3": 0.794,
+  "peak_rss_mb": 12299.48828125,
+  "rss_after_load_mb": 1578.62109375,
+  "model_dir_bytes": 5490057785,
+  "model_bin_bytes": 5459614824,
+  "model_load_s": 2.1040926179999957,
+  "retriever_load_s": 10.263721879000002,
+  "first_prompt_input_ids": [
+    128000,
+    128006,
+    9125
+  ],
+  "settings": {
+    "top_k": 3,
+    "max_new_tokens": 32,
+    "threads": 8,
+    "do_sample": false,
+    "device": "CPU"
+  },
+  "versions": {
+    "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+    "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+    "python": "3.12.3"
+  },
+  "cpu_properties": {
+    "INFERENCE_PRECISION_HINT": "<Type: 'bfloat16'>",
+    "KV_CACHE_PRECISION": "<Type: 'uint8_t'>"
+  }
+}
+	Command being timed: "python code/run_condition.py --root /home/user/rag-precision --model-dir ir/int4 --precision int4 --mode retrieved --out results/int4_retrieved"
+	User time (seconds): 9233.47
+	System time (seconds): 136.23
+	Percent of CPU this job got: 379%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 41:08.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12594676
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4140
+	Minor (reclaiming a frame) page faults: 2020710
+	Voluntary context switches: 136443
+	Involuntary context switches: 1295471
+	Swaps: 0
+	File system inputs: 1126040
+	File system outputs: 1440
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

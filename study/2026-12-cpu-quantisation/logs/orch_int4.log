@@ -1,0 +1,15 @@
+2026-12-04T08:01:37+00:00 START int4 free_disk=23G
+2026-12-04T08:01:37+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T08:01:55+00:00 free_disk=23G after export
+2026-12-04T08:01:55+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T08:01:55+00:00 run int4 retrieved
+2026-12-04T08:43:04+00:00 run int4 retrieved rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 41:08.44
+	Maximum resident set size (kbytes): 12594676
+2026-12-04T08:43:04+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T08:43:04+00:00 run int4 oracle
+2026-12-04T09:02:00+00:00 run int4 oracle rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:56.68
+	Maximum resident set size (kbytes): 11422808
+2026-12-04T09:02:00+00:00 deleted ir/int4 free_disk=28G
+2026-12-04T09:02:00+00:00 DONE int4

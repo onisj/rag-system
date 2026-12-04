@@ -1,0 +1,13 @@
+2026-12-04T08:01:37+00:00 CHAIN start int4
+2026-12-04T09:02:00+00:00 CHAIN int4 rc=0
+2026-12-04T09:02:00+00:00 CHAIN start int8
+2026-12-04T10:06:41+00:00 CHAIN int8 rc=0
+2026-12-04T10:06:41+00:00 CHAIN swap: adding 6G temporary swap for the fp16 export (environment deviation, recorded)
+NAME          TYPE SIZE USED PRIO
+/swapfile-rag file   6G   0B   -1
+               total        used        free      shared  buff/cache   available
+Mem:              30           4          23           0           2          25
+Swap:              5           0           5
+/dev/root        96G   75G   22G  78% /
+2026-12-04T10:06:41+00:00 CHAIN start fp16
+2026-12-04T11:44:30+00:00 CHAIN fp16 rc=0

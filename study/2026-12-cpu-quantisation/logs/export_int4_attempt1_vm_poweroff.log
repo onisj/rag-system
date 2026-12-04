@@ -1,0 +1,26 @@
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/optimum/intel/openvino/modeling_base.py:634: SyntaxWarning: invalid escape sequence '\.'
+  pattern=cls._search_pattern if not kwargs.get("from_onnx", False) else ".*\.onnx$",
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 21419.41it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/transformers/cache_utils.py:156: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if not self.is_initialized or self.keys.numel() == 0:
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/transformers/masking_utils.py:212: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/optimum/exporters/openvino/patching_utils.py:247: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  torch.tensor(0.0, device=mask.device, dtype=dtype),
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/optimum/exporters/openvino/patching_utils.py:248: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  torch.tensor(torch.finfo(torch.float16).min, device=mask.device, dtype=dtype),
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py:120: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  is_causal = q_length > 1 and attention_mask is None and is_causal
+Mixed-Precision assignment ━━━━━━━━━━━━━━━━━━━━ 100% 224/224 • 0:00:46 • 0:00:00
+INFO:nncf:Statistics of the bitwidth distribution:
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Weight compression mode  ┃ % all parameters (layers) ┃ % ratio-defining parameters (layers) ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ float                    │ 0% (1 / 227)              │ 0% (0 / 224)                         │
+├──────────────────────────┼───────────────────────────┼──────────────────────────────────────┤
+│ int8_asym, per-channel   │ 30% (70 / 227)            │ 20% (68 / 224)                       │
+├──────────────────────────┼───────────────────────────┼──────────────────────────────────────┤
+│ int4_asym, group size 64 │ 70% (156 / 227)           │ 80% (156 / 224)                      │
+└──────────────────────────┴───────────────────────────┴──────────────────────────────────────┘
