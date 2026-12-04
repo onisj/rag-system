@@ -1,0 +1,9 @@
+2026-12-04T07:20:46+00:00 START int4 free_disk=29G
+2026-12-04T07:20:46+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T07:20:46+00:00 export int4: optimum-cli export openvino -m hf/Llama-3.1-8B-Instruct --task text-generation-with-past --weight-format int4 --group-size 64 --ratio 0.8 --awq ir/int4
+2026-12-04T07:25:45+00:00 export rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:57.93
+	Maximum resident set size (kbytes): 28982740
+2026-12-04T07:25:48+00:00 free_disk=23G after export
+2026-12-04T07:25:48+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T07:26:49+00:00 smoke rc=0

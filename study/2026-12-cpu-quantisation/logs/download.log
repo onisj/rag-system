@@ -1,0 +1,18 @@
+[90mHint: A new version of huggingface_hub (2.5.0) is available! You are using version 1.33.0.[0m
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:   8%|▊         | 1/13 [00:00<00:01,  6.88it/s]Fetching 13 files:  46%|████▌     | 6/13 [00:00<00:00, 27.60it/s]Fetching 13 files:  77%|███████▋  | 10/13 [00:10<00:04,  1.34s/it]Fetching 13 files:  85%|████████▍ | 11/13 [00:54<00:15,  7.75s/it]Fetching 13 files:  92%|█████████▏| 12/13 [00:56<00:06,  6.66s/it]Fetching 13 files: 100%|██████████| 13/13 [00:56<00:00,  4.37s/it]
+[32m✓ Downloaded[0m
+  path: /home/user/rag-precision/hf/Llama-3.1-8B-Instruct
+Fetching 30 files:   0%|          | 0/30 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Still waiting to acquire lock on /home/user/rag-precision/hf/all-MiniLM-L6-v2/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on /home/user/rag-precision/hf/all-MiniLM-L6-v2/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on /home/user/rag-precision/hf/all-MiniLM-L6-v2/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Fetching 30 files:   3%|▎         | 1/30 [00:00<00:03,  9.53it/s]Fetching 30 files:  17%|█▋        | 5/30 [00:00<00:00, 27.00it/s]Fetching 30 files:  27%|██▋       | 8/30 [00:00<00:01, 13.75it/s]Fetching 30 files:  33%|███▎      | 10/30 [00:00<00:02,  8.76it/s]Fetching 30 files:  40%|████      | 12/30 [00:01<00:02,  8.74it/s]Fetching 30 files:  47%|████▋     | 14/30 [00:01<00:02,  7.27it/s]Fetching 30 files:  50%|█████     | 15/30 [00:01<00:02,  6.53it/s]Fetching 30 files:  53%|█████▎    | 16/30 [00:02<00:02,  4.94it/s]Fetching 30 files:  57%|█████▋    | 17/30 [00:02<00:02,  5.41it/s]Fetching 30 files:  63%|██████▎   | 19/30 [00:02<00:01,  6.42it/s]Fetching 30 files:  73%|███████▎  | 22/30 [00:02<00:00,  9.99it/s]Fetching 30 files:  80%|████████  | 24/30 [00:02<00:00, 11.62it/s]Fetching 30 files:  87%|████████▋ | 26/30 [00:03<00:00,  8.68it/s]Fetching 30 files:  93%|█████████▎| 28/30 [00:03<00:00,  6.22it/s]Fetching 30 files: 100%|██████████| 30/30 [00:03<00:00,  7.34it/s]Fetching 30 files: 100%|██████████| 30/30 [00:03<00:00,  7.91it/s]
+[32m✓ Downloaded[0m
+  path: /home/user/rag-precision/hf/all-MiniLM-L6-v2
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  6.21it/s]Fetching 4 files:  75%|███████▌  | 3/4 [00:00<00:00,  4.49it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00,  5.39it/s]
+[32m✓ Downloaded[0m
+  path: /home/user/rag-precision/data/squad
+DL_DONE

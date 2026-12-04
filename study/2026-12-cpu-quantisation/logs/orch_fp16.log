@@ -1,0 +1,19 @@
+2026-12-04T10:06:41+00:00 START fp16 free_disk=22G
+2026-12-04T10:06:41+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T10:06:41+00:00 export fp16: optimum-cli export openvino -m hf/Llama-3.1-8B-Instruct --task text-generation-with-past --weight-format fp16 ir/fp16
+2026-12-04T10:12:14+00:00 export rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:33.63
+	Maximum resident set size (kbytes): 27281188
+2026-12-04T10:12:53+00:00 free_disk=7G after export
+2026-12-04T10:12:53+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T10:12:53+00:00 run fp16 retrieved
+2026-12-04T11:11:49+00:00 run fp16 retrieved rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 58:55.40
+	Maximum resident set size (kbytes): 30455920
+2026-12-04T11:11:49+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T11:11:49+00:00 run fp16 oracle
+2026-12-04T11:44:29+00:00 run fp16 oracle rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 32:40.31
+	Maximum resident set size (kbytes): 30260028
+2026-12-04T11:44:30+00:00 deleted ir/fp16 free_disk=22G
+2026-12-04T11:44:30+00:00 DONE fp16

@@ -1,0 +1,17 @@
+total 15713448
+drwxrwxr-x 2 user user        4096 Dec  4 10:12 .
+drwxrwxr-x 3 user user        4096 Dec  4 10:08 ..
+-rw-rw-r-- 1 user user        4614 Dec  4 10:08 chat_template.jinja
+-rw-rw-r-- 1 user user         889 Dec  4 10:08 config.json
+-rw-rw-r-- 1 user user         234 Dec  4 10:08 generation_config.json
+-rw-rw-r-- 1 user user     1865840 Dec  4 10:12 openvino_detokenizer.bin
+-rw-rw-r-- 1 user user       13397 Dec  4 10:12 openvino_detokenizer.xml
+-rw-rw-r-- 1 user user 16060522920 Dec  4 10:11 openvino_model.bin
+-rw-rw-r-- 1 user user     2302580 Dec  4 10:11 openvino_model.xml
+-rw-rw-r-- 1 user user     8396856 Dec  4 10:12 openvino_tokenizer.bin
+-rw-rw-r-- 1 user user       31886 Dec  4 10:12 openvino_tokenizer.xml
+-rw-rw-r-- 1 user user    17209920 Dec  4 10:08 tokenizer.json
+-rw-rw-r-- 1 user user         414 Dec  4 10:08 tokenizer_config.json
+25391edf4986e6878634eb5997636af130b788f20bbdd646ed4ffc40b73a8338  openvino_model.xml
+02d9bc894f418cb72fa5c07a574802b8cfcc3fba162e0197163a2a665688bacf  openvino_model.bin
+16090349550	ir/fp16

@@ -1,0 +1,50 @@
+{
+  "precision": "int4",
+  "mode": "retrieved",
+  "model_dir": "/home/user/rag-precision/ir/int4",
+  "started": "2026-12-04T07:25:48+0000",
+  "finished": "2026-12-04T07:26:48+0000",
+  "limit": 3,
+  "n": 3,
+  "em": 33.333333333333336,
+  "f1": 37.5,
+  "ttft_ms_median": 4498.98095703125,
+  "ttft_ms_p90": 4981.92080078125,
+  "decode_tok_s_median": 8.715895597306366,
+  "decode_tok_s_n": 3,
+  "n_single_token_outputs": 0,
+  "latency_ms_median": 6321.225563999974,
+  "latency_ms_p90": 6816.2582535999945,
+  "latency_ms_mean": 6040.320263999983,
+  "input_tokens_median": 656.0,
+  "generated_tokens_mean": 12.666666666666666,
+  "n_hit_max_new_tokens": 0,
+  "recall_at_3": 0.3333333333333333,
+  "peak_rss_mb": 11153.08203125,
+  "rss_after_load_mb": 1517.03125,
+  "model_dir_bytes": 5490057785,
+  "model_bin_bytes": 5459614824,
+  "model_load_s": 1.8141550290000055,
+  "retriever_load_s": 8.182605809000052,
+  "first_prompt_input_ids": [
+    128000,
+    128006,
+    9125
+  ],
+  "settings": {
+    "top_k": 3,
+    "max_new_tokens": 32,
+    "threads": 8,
+    "do_sample": false,
+    "device": "CPU"
+  },
+  "versions": {
+    "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+    "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+    "python": "3.12.3"
+  },
+  "cpu_properties": {
+    "INFERENCE_PRECISION_HINT": "<Type: 'bfloat16'>",
+    "KV_CACHE_PRECISION": "<Type: 'uint8_t'>"
+  }
+}

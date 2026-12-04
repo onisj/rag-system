@@ -1,0 +1,13 @@
+2026-12-04T06:37:43+00:00 START int4 free_disk=28G
+2026-12-04T06:37:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T06:40:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T06:43:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T06:46:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T06:49:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T06:52:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T06:55:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T06:58:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T07:01:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T07:04:43+00:00 dryrun-006-008 python running; waiting
+2026-12-04T07:07:43+00:00 VM free of dryrun-006-008 python processes
+2026-12-04T07:07:43+00:00 export int4: optimum-cli export openvino -m hf/Llama-3.1-8B-Instruct --task text-generation-with-past --weight-format int4 --group-size 64 --ratio 0.8 --awq ir/int4

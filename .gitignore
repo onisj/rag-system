@@ -245,3 +245,8 @@ models/
 huggingface
 
 ai-dev-coding-task/
+
+# UL Solutions Procyon Guide (third-party copyright): supply your own copy; never commit it
+data/raw/*.pdf
+data/processed_data/chunks.json
+data/processed_data/vector_store/documents.json

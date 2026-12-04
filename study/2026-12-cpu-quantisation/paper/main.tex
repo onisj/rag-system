@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\usepackage{microtype}
+
+\title{Quantising Llama 3.1 8B for Retrieval-Augmented Question Answering on a Single CPU:\\
+FP16, INT8 and INT4 in OpenVINO}
+\author{Segun John Oni\\The Elixirs Lab Ltd, Lagos, Nigeria\\\texttt{ORCID 0009-0007-7087-989X}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We measure what weight quantisation costs and saves when Llama~3.1~8B~Instruct answers questions over retrieved passages on one 8-vCPU server CPU. Using OpenVINO with NNCF weight compression, we compare FP16, INT8 and INT4 (data-free AWQ) weights on 500 SQuAD~v1.1 questions with top-3 dense retrieval over all 2{,}067 validation paragraphs, and on the same questions with the gold paragraph supplied. The analysis plan, sample and primary comparison were fixed before any model output was produced. With retrieved context, neither INT8 nor INT4 showed a detectable change in F1 relative to FP16 (INT8: $-0.08$, 95\% CI $[-0.67, +0.60]$; INT4: $+0.90$, $[-0.48, +2.30]$; paired bootstrap), although INT4 changed the answer to 28\% of questions. INT4 cut model size by 66\% (16.1 to 5.5\,GB) and peak memory by 59\%, and decoded 2.5$\times$ faster; end-to-end latency fell only 25\%, because prompt processing dominates short extractive answers. Retrieval, not quantisation, was the main source of error: F1 was 17--18 points higher with the gold paragraph. Code, the frozen plan and all per-question outputs are released.
+\end{abstract}
+
+\section{Introduction}
+Retrieval-augmented generation \citep{lewis2020rag} is a common way to deploy language models over private documents, and many such deployments must run on modest hardware without a GPU. Post-training weight quantisation \citep{dettmers2022llmint8,frantar2022gptq,lin2023awq} makes 7--8B models practical there, but practitioners need to know three things together: does accuracy change inside a retrieval pipeline, how much memory and time is saved on a CPU, and where the remaining errors come from.
+
+\citet{yazan2024quantrag} compared FP16 and INT4 versions of several 7B and 8B models on personalisation tasks that require long-context reasoning over multiple retrieved documents, and found that when a 7B model performs a task well, quantisation does not impair it. We complement that work with a narrower, deployment-oriented measurement: one widely used model (Llama~3.1~8B~Instruct, \citealp{grattafiori2024llama3}), three weight precisions including INT8, a single server CPU and OpenVINO's runtime, and latency, time to first token, decoding speed, peak memory and model size reported next to accuracy. We also add an oracle condition that supplies the gold paragraph, separating retrieval errors from changes caused by quantisation.
+
+The study was pre-planned: the dataset, sample (seed 20261204), prompt, decoding settings, metrics and the primary comparison were written down and fingerprinted (SHA-256) before any model output existed. An earlier engineering write-up of a related system appeared on Ready Tensor (8 August 2025); its evaluation figures are not used here.
+
+\section{Setup}
+\paragraph{Data.} SQuAD~v1.1 \citep{rajpurkar2016squad} validation set (CC BY-SA 4.0). The retrieval corpus is all 2{,}067 unique validation paragraphs. We draw 500 questions (plus 5 warm-up questions that are excluded) with \texttt{numpy} seed 20261204.
+
+\paragraph{Retrieval.} \texttt{all-MiniLM-L6-v2} sentence embeddings \citep{reimers2019sbert}, normalised, with an exact inner-product index in FAISS \citep{johnson2017faiss}; the top~3 paragraphs are concatenated in rank order. The retriever is identical across conditions.
+
+\paragraph{Model and precisions.} Llama~3.1~8B~Instruct, exported with optimum-intel 2.3.0 and NNCF 3.5.0: FP16 weights; INT8 per-channel asymmetric weights; INT4 asymmetric weights with group size 64, ratio 0.8 (the remaining layers in INT8) and data-free AWQ. All three run with OpenVINO GenAI 2026.5.0 on CPU using the plugin's defaults on this machine, which compute activations in bf16 and store the KV cache in u8. The FP16 condition therefore has FP16 weights but bf16 arithmetic.
+
+\paragraph{Prompt and decoding.} The Llama~3.1 chat template with a fixed system instruction to answer briefly using words from the context; greedy decoding, at most 32 new tokens.
+
+\paragraph{Hardware.} One Google Cloud c4d-standard-8 instance (AMD EPYC 9B45, 8 vCPU, 30\,GB RAM, Ubuntu 24.04.5), 8 inference threads, no other heavy process running.
+
+\paragraph{Metrics and analysis.} Official SQuAD~v1.1 exact match (EM) and F1; retrieval recall@3 (gold paragraph retrieved); time to first token (TTFT); decoding tokens per second; end-to-end latency per question including retrieval (median and 90th percentile); peak resident memory; model size on disk. The primary analysis is the mean per-question F1 difference, INT8$-$FP16 and INT4$-$FP16, in the retrieved condition, with a paired bootstrap 95\% confidence interval (10{,}000 resamples of the 500 questions). EM differences, the oracle condition and speed ratios are secondary.
+
+\section{Results}
+Table~\ref{tab:retrieved} gives the main results and Table~\ref{tab:boot} the paired comparisons.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & Size & Peak RSS & EM & F1 & R@3 & TTFT & Decode & Latency \\
+Precision & (GB) & (GB) & & & & (ms) & (tok/s) & med / p90 (ms) \\
+\midrule
+FP16 & 16.09 & 29.05 & 54.00 & 66.76 & 79.4\% & 4683 & 3.49 & 6272 / 9836 \\
+INT8 & 8.07 & 16.19 & 53.60 & 66.68 & 79.4\% & 3786 & 6.68 & 4546 / 6210 \\
+INT4 & 5.49 & 12.01 & 54.80 & 67.66 & 79.4\% & 4007 & 8.78 & 4694 / 6428 \\
+\midrule
+\multicolumn{9}{l}{\emph{Oracle (gold paragraph supplied)}}\\
+FP16 & & 28.86 & 70.00 & 84.84 & -- & 2063 & 3.52 & 3467 / 5731 \\
+INT8 & & 15.14 & 68.80 & 84.07 & -- & 1611 & 6.72 & 2361 / 3704 \\
+INT4 & & 10.89 & 72.20 & 86.11 & -- & 1639 & 8.88 & 2102 / 2998 \\
+\bottomrule
+\end{tabular}
+\caption{Retrieved (primary) and oracle conditions, $n=500$. TTFT and decode speed are medians.}
+\label{tab:retrieved}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrlrlr}
+\toprule
+Comparison & Role & $\Delta$F1 & 95\% CI & $\Delta$EM & 95\% CI & Same answer \\
+\midrule
+INT8 $-$ FP16, retrieved & primary & $-0.08$ & $[-0.67, +0.60]$ & $-0.40$ & $[-1.40, +0.60]$ & 460/500 \\
+INT4 $-$ FP16, retrieved & primary & $+0.90$ & $[-0.48, +2.30]$ & $+0.80$ & $[-1.20, +2.80]$ & 358/500 \\
+INT8 $-$ FP16, oracle & secondary & $-0.78$ & $[-1.51, -0.18]$ & $-1.20$ & $[-2.40, -0.20]$ & 474/500 \\
+INT4 $-$ FP16, oracle & secondary & $+1.26$ & $[+0.02, +2.53]$ & $+2.20$ & $[+0.20, +4.40]$ & 389/500 \\
+\bottomrule
+\end{tabular}
+\caption{Paired bootstrap differences against FP16 (10{,}000 resamples, seed 20261204).}
+\label{tab:boot}
+\end{table}
+
+\paragraph{Accuracy.} In the primary retrieved condition, neither quantised model showed a detectable F1 change: both intervals include zero, and INT8's is within $\pm0.7$ F1. Quantisation nevertheless changed many individual answers: INT4 differed from FP16 on 142 of 500 questions (28\%) and INT8 on 40 (8\%), with gains and losses that cancel on average. In the secondary oracle condition, INT8 scored slightly below FP16 and INT4 slightly above, each with an interval just excluding zero. These are two of four unadjusted secondary comparisons with intervals adjacent to zero; we read them as sensitivity to small numerical changes, not as evidence that INT4 is more accurate than FP16.
+
+\paragraph{Where errors come from.} Recall@3 was 79.4\% for every condition, and supplying the gold paragraph raised F1 by 17--18 points at every precision. For this pipeline, improving retrieval would matter far more than the choice among these weight precisions.
+
+\paragraph{Cost.} Relative to FP16, INT8 halved model size, cut peak memory by 44\% and decoded 1.9$\times$ faster; INT4 cut size by 66\% and memory by 59\% and decoded 2.5$\times$ faster. End-to-end median latency fell by only 25--28\% with retrieved context, because answers were short (about 7.5 generated tokens on average) and processing the prompt (median about 563 tokens) dominated. INT8's prompt processing was slightly faster than INT4's, so its median latency was marginally lower despite slower decoding. With the shorter oracle prompts (median 239 tokens), INT4's latency advantage was larger (0.61$\times$ FP16).
+
+\section{Limitations}
+This is one model, one CPU and one dataset. SQuAD~v1.1 is extractive and likely present in the model's pretraining data, so absolute scores overstate performance on private documents. EM and F1 undercount correct answers from generative models \citep{kamalloo2023evaluating}; they are used here for comparison between precisions, not as absolute measures. $n=500$ limits precision to the intervals shown. Decoding was greedy only. INT4 used data-free AWQ; calibrated quantisation may behave differently. The FP16 baseline computed in bf16, the runtime default on this CPU. FP16 inference ran at the limit of the machine's 30\,GB memory with a temporary swap file enabled and showed more major page faults (about 31{,}000 versus at most 4{,}140 for the quantised runs); FP16 latency may therefore be inflated, which favours the quantised models in the speed ratios but does not affect accuracy. Results apply to the software versions listed.
+
+\section{Reproducibility}
+The frozen plan (SHA-256 \texttt{3a4b3e2d\ldots ce10}), the sample identifiers (SHA-256 \texttt{d56f5b94\ldots f3e3}), the harness, environment records, run logs and one output row per question per condition are released at \url{https://github.com/onisj/rag-system/tree/main/study/2026-12-cpu-quantisation}. Model weights came from the \texttt{unsloth/Llama-3.1-8B-Instruct} mirror (revision \texttt{4699cc75}); their hashes match the mirror's records and their sizes match Meta's repository. Deviations from the plan, all environmental, are listed in the released \texttt{results.md}: a watchdog power-off during the first INT4 export (redone before any output), and a temporary swap file for the FP16 export.
+
+\section*{Licences}
+SQuAD~v1.1 is used under CC BY-SA 4.0. Built with Llama: Llama~3.1 is licensed under the Llama~3.1 Community License, Copyright \copyright\ Meta Platforms, Inc.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

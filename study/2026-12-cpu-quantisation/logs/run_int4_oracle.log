@@ -1,0 +1,92 @@
+08:44:17 25/500 F1=83.73
+08:45:13 50/500 F1=86.15
+08:46:06 75/500 F1=88.41
+08:47:11 100/500 F1=87.20
+08:48:06 125/500 F1=87.08
+08:49:00 150/500 F1=87.26
+08:49:52 175/500 F1=87.38
+08:50:47 200/500 F1=86.54
+08:51:44 225/500 F1=86.61
+08:52:43 250/500 F1=86.61
+08:53:38 275/500 F1=85.60
+08:54:33 300/500 F1=85.61
+08:55:24 325/500 F1=86.01
+08:56:25 350/500 F1=85.81
+08:57:17 375/500 F1=86.33
+08:58:07 400/500 F1=86.97
+08:59:08 425/500 F1=86.65
+09:00:06 450/500 F1=86.52
+09:01:04 475/500 F1=86.24
+09:02:00 500/500 F1=86.11
+{
+  "precision": "int4",
+  "mode": "oracle",
+  "model_dir": "/home/user/rag-precision/ir/int4",
+  "started": "2026-12-04T08:43:04+0000",
+  "finished": "2026-12-04T09:02:00+0000",
+  "limit": null,
+  "n": 500,
+  "em": 72.2,
+  "f1": 86.10756755829982,
+  "ttft_ms_median": 1638.8225708007812,
+  "ttft_ms_p90": 2195.5594482421875,
+  "decode_tok_s_median": 8.87825468397416,
+  "decode_tok_s_n": 500,
+  "n_single_token_outputs": 0,
+  "latency_ms_median": 2102.364634000196,
+  "latency_ms_p90": 2998.0369213000818,
+  "latency_ms_mean": 2238.3032527540076,
+  "input_tokens_median": 239.0,
+  "generated_tokens_mean": 6.316,
+  "n_hit_max_new_tokens": 1,
+  "peak_rss_mb": 11154.8359375,
+  "rss_after_load_mb": 1082.625,
+  "model_dir_bytes": 5490057785,
+  "model_bin_bytes": 5459614824,
+  "model_load_s": 1.586098557999776,
+  "retriever_load_s": 7.40999894333072e-07,
+  "first_prompt_input_ids": [
+    128000,
+    128006,
+    9125
+  ],
+  "settings": {
+    "top_k": 3,
+    "max_new_tokens": 32,
+    "threads": 8,
+    "do_sample": false,
+    "device": "CPU"
+  },
+  "versions": {
+    "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+    "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+    "python": "3.12.3"
+  },
+  "cpu_properties": {
+    "INFERENCE_PRECISION_HINT": "<Type: 'bfloat16'>",
+    "KV_CACHE_PRECISION": "<Type: 'uint8_t'>"
+  }
+}
+	Command being timed: "python code/run_condition.py --root /home/user/rag-precision --model-dir ir/int4 --precision int4 --mode oracle --out results/int4_oracle"
+	User time (seconds): 4218.09
+	System time (seconds): 90.30
+	Percent of CPU this job got: 379%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:56.68
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11422808
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1657248
+	Voluntary context switches: 76848
+	Involuntary context switches: 8364
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1040
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

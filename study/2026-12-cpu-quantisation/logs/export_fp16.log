@@ -1,0 +1,36 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:11<56:49, 11.76s/it]Loading weights:   1%|          | 2/291 [00:13<27:55,  5.80s/it]Loading weights:  14%|█▎        | 40/291 [00:13<00:45,  5.53it/s]Loading weights:  18%|█▊        | 52/291 [00:15<00:41,  5.70it/s]Loading weights:  20%|██        | 59/291 [00:16<00:40,  5.70it/s]Loading weights:  22%|██▏       | 64/291 [00:17<00:35,  6.43it/s]Loading weights:  23%|██▎       | 68/291 [00:18<00:39,  5.70it/s]Loading weights:  24%|██▍       | 71/291 [00:18<00:34,  6.31it/s]Loading weights:  26%|██▌       | 76/291 [00:19<00:39,  5.51it/s]Loading weights:  27%|██▋       | 78/291 [00:19<00:35,  6.05it/s]Loading weights:  29%|██▉       | 85/291 [00:20<00:35,  5.78it/s]Loading weights:  30%|██▉       | 87/291 [00:21<00:32,  6.21it/s]Loading weights:  32%|███▏      | 94/291 [00:22<00:34,  5.68it/s]Loading weights:  33%|███▎      | 96/291 [00:22<00:32,  6.06it/s]Loading weights:  35%|███▌      | 103/291 [00:23<00:29,  6.47it/s]Loading weights:  36%|███▌      | 104/291 [00:23<00:28,  6.50it/s]Loading weights:  36%|███▌      | 105/291 [00:24<00:30,  6.01it/s]Loading weights:  38%|███▊      | 112/291 [00:25<00:26,  6.87it/s]Loading weights:  39%|███▉      | 113/291 [00:25<00:32,  5.56it/s]Loading weights:  42%|████▏     | 121/291 [00:26<00:26,  6.39it/s]Loading weights:  42%|████▏     | 122/291 [00:26<00:29,  5.80it/s]Loading weights:  42%|████▏     | 123/291 [00:27<00:31,  5.31it/s]Loading weights:  45%|████▍     | 130/291 [00:28<00:24,  6.52it/s]Loading weights:  45%|████▌     | 131/291 [00:28<00:24,  6.64it/s]Loading weights:  45%|████▌     | 132/291 [00:28<00:23,  6.66it/s]Loading weights:  48%|████▊     | 139/291 [00:29<00:26,  5.75it/s]Loading weights:  51%|█████     | 148/291 [00:31<00:22,  6.29it/s]Loading weights:  51%|█████     | 149/291 [00:31<00:23,  6.14it/s]Loading weights:  54%|█████▍    | 157/291 [00:32<00:21,  6.22it/s]Loading weights:  54%|█████▍    | 158/291 [00:32<00:21,  6.22it/s]Loading weights:  57%|█████▋    | 166/291 [00:33<00:20,  6.18it/s]Loading weights:  60%|██████    | 175/291 [00:35<00:18,  6.28it/s]Loading weights:  60%|██████    | 176/291 [00:35<00:18,  6.26it/s]Loading weights:  63%|██████▎   | 184/291 [00:36<00:17,  6.27it/s]Loading weights:  66%|██████▋   | 193/291 [00:38<00:15,  6.28it/s]Loading weights:  67%|██████▋   | 194/291 [00:38<00:15,  6.41it/s]Loading weights:  69%|██████▉   | 202/291 [00:39<00:14,  6.09it/s]Loading weights:  73%|███████▎  | 211/291 [00:41<00:13,  6.12it/s]Loading weights:  73%|███████▎  | 213/291 [00:41<00:11,  6.54it/s]Loading weights:  76%|███████▌  | 220/291 [00:42<00:11,  6.45it/s]Loading weights:  76%|███████▌  | 221/291 [00:42<00:11,  6.14it/s]Loading weights:  79%|███████▊  | 229/291 [00:43<00:09,  6.53it/s]Loading weights:  79%|███████▉  | 230/291 [00:44<00:09,  6.13it/s]Loading weights:  82%|████████▏ | 238/291 [00:48<00:18,  2.88it/s]Loading weights:  82%|████████▏ | 239/291 [00:48<00:17,  3.01it/s]Loading weights:  83%|████████▎ | 242/291 [00:48<00:12,  3.84it/s]Loading weights:  84%|████████▍ | 245/291 [00:49<00:09,  4.95it/s]Loading weights:  85%|████████▍ | 247/291 [00:53<00:26,  1.66it/s]Loading weights:  86%|████████▌ | 249/291 [00:53<00:21,  1.97it/s]Loading weights:  86%|████████▋ | 251/291 [00:54<00:16,  2.44it/s]Loading weights:  87%|████████▋ | 254/291 [00:54<00:10,  3.52it/s]Loading weights:  88%|████████▊ | 256/291 [00:58<00:24,  1.46it/s]Loading weights:  91%|█████████ | 265/291 [01:01<00:13,  1.99it/s]Loading weights:  91%|█████████▏| 266/291 [01:02<00:13,  1.91it/s]Loading weights:  92%|█████████▏| 267/291 [01:02<00:11,  2.01it/s]Loading weights:  94%|█████████▍| 273/291 [01:02<00:04,  3.81it/s]Loading weights:  95%|█████████▍| 276/291 [01:07<00:08,  1.67it/s]Loading weights:  97%|█████████▋| 283/291 [01:12<00:05,  1.52it/s]Loading weights: 100%|██████████| 291/291 [01:12<00:00,  4.02it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/transformers/cache_utils.py:156: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if not self.is_initialized or self.keys.numel() == 0:
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/transformers/masking_utils.py:212: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (padding_length := kv_length + kv_offset - attention_mask.shape[-1]) > 0:
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/optimum/exporters/openvino/patching_utils.py:247: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  torch.tensor(0.0, device=mask.device, dtype=dtype),
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/optimum/exporters/openvino/patching_utils.py:248: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  torch.tensor(torch.finfo(torch.float16).min, device=mask.device, dtype=dtype),
+/home/user/rag-precision/.venv/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py:120: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  is_causal = q_length > 1 and attention_mask is None and is_causal
+	Command being timed: "optimum-cli export openvino -m hf/Llama-3.1-8B-Instruct --task text-generation-with-past --weight-format fp16 ir/fp16"
+	User time (seconds): 25.76
+	System time (seconds): 24.28
+	Percent of CPU this job got: 14%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:33.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 27281188
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 401730
+	Minor (reclaiming a frame) page faults: 6803442
+	Voluntary context switches: 1292831
+	Involuntary context switches: 82072
+	Swaps: 0
+	File system inputs: 46336472
+	File system outputs: 31594848
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
