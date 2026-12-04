@@ -91,7 +91,7 @@ fi
 
 echo
 echo "Step 2: Running demo query..."
-python rag_cli.py --query "What is Procyon and what are its main features?" --k 5 --max-tokens 100 --temperature 0.1
+python rag_cli.py --query "How much smaller is the INT4 model than FP16?" --k 5 --max-tokens 100 --temperature 0.1
 if [ $? -ne 0 ]; then
     echo "ERROR: Demo query failed"
     exit 1

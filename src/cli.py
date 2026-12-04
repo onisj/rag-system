@@ -279,7 +279,7 @@ class CLIContext:
             'k_chunks': int(os.getenv('K_CHUNKS', '5')),
             'max_tokens': int(os.getenv('MAX_TOKENS', '512')),
             'temperature': float(os.getenv('TEMPERATURE', '0.7')),
-            'pdf_path': os.getenv('PDF_PATH', './data/raw/procyon_guide.pdf'),
+            'pdf_path': os.getenv('PDF_PATH', './study/2026-12-cpu-quantisation/paper/main.pdf'),
             'chunk_size': int(os.getenv('CHUNK_SIZE', '512')),
             'chunk_overlap': int(os.getenv('CHUNK_OVERLAP', '50')),
             'output_dir': os.getenv('OUTPUT_DIR', './data/processed_data'),
@@ -382,13 +382,13 @@ def cli(ctx, model_path, vector_store_path, device, k_chunks, max_tokens, temper
     
     Examples:
         # Basic query
-        python rag_cli.py --query "What is Procyon?"
+        python rag_cli.py --query "How much smaller is the INT4 model?"
         
         # Interactive mode
         python rag_cli.py --interactive
         
         # Custom configuration
-        python rag_cli.py --device GPU --temperature 0.8 --query "Explain Procyon features"
+        python rag_cli.py --device GPU --temperature 0.8 --query "What limits the speed-up on CPU?"
         
         # Setup system
         python rag_cli.py setup
@@ -771,7 +771,7 @@ def _display_interactive_help() -> None:
         quit    - Exit interactive mode
 
         [yellow]Query Examples:[/yellow]
-        What is Procyon?
+        How much smaller is the INT4 model?
         Explain the main features
         How does data processing work?
 
@@ -794,7 +794,7 @@ def _display_quick_help() -> None:
         [yellow]Quick Start:[/yellow]
         python rag_cli.py setup                    # Setup system
         python rag_cli.py convert-model            # Convert model
-        python rag_cli.py --query "What is Procyon?"   # Ask question
+        python rag_cli.py --query "How much smaller is the INT4 model?"   # Ask question
 
         [yellow]Available Commands:[/yellow]
         setup           - Process documents and create vector store
@@ -819,7 +819,7 @@ def _display_quick_help() -> None:
 @click.option('--pdf-path', 
               default=lambda: cli_context.config['pdf_path'],
               type=click.Path(exists=True),
-              help='Path to the Procyon Guide PDF document')
+              help='Path to the PDF document to index (default: the study paper in study/2026-12-cpu-quantisation/paper/main.pdf)')
 @click.option('--chunk-size', 
               default=lambda: cli_context.config['chunk_size'],
               type=click.IntRange(100, 2048),
@@ -851,7 +851,7 @@ def setup(pdf_path, chunk_size, chunk_overlap, output_dir, force):
     displayed in real-time with detailed status updates.
     
     Args:
-        pdf_path: Path to the Procyon Guide PDF
+        pdf_path: Path to the PDF document to index
         chunk_size: Size of text chunks in characters
         chunk_overlap: Overlap between chunks in characters
         output_dir: Directory for storing processed data
@@ -965,7 +965,7 @@ def setup(pdf_path, chunk_size, chunk_overlap, output_dir, force):
         console.print(summary_table)
         console.print("\nSetup completed successfully!", style="bold green")
         console.print("You can now run queries with:", style="blue")
-        console.print("python rag_cli.py --query 'What is Procyon?'", style="dim")
+        console.print("python rag_cli.py --query 'How much smaller is the INT4 model?'", style="dim")
         
     except Exception as e:
         console.print(f"Setup failed: {e}", style="red")
@@ -1086,7 +1086,7 @@ def convert_model(model_name, skip_download, skip_validation, force):
         
         console.print(summary_table)
         console.print("\nYou can now run queries with:", style="blue")
-        console.print("python rag_cli.py --query 'What is Procyon?'", style="dim")
+        console.print("python rag_cli.py --query 'How much smaller is the INT4 model?'", style="dim")
         
     except Exception as e:
         console.print(f"Model conversion failed: {e}", style="red")
@@ -1178,7 +1178,7 @@ def fix_model(model_path, test_loading):
                     cli_context.add_warning(f"Model loading test failed: {test_error}")
             
             console.print("\nYou can now run queries with:", style="blue")
-            console.print(f"python rag_cli.py --query 'What is Procyon?' --model-path '{fixed_path}'", style="dim")
+            console.print(f"python rag_cli.py --query 'How much smaller is the INT4 model?' --model-path '{fixed_path}'", style="dim")
             
         else:
             console.print("Auto-fix failed - unable to resolve model format issues", style="red")
@@ -1291,7 +1291,7 @@ def performance(duration, benchmark, export):
                             
                             # Benchmark query
                             test_queries = [
-            "What is Procyon?",
+            "How much smaller is the INT4 model?",
                                 "Explain the main features",
                                 "How does data processing work?"
                             ]
@@ -1719,15 +1719,15 @@ def demo(quick, interactive):
         if interactive:
             # Interactive demo mode
             console.print("\nStarting interactive demo mode...", style="bold blue")
-            console.print("Try asking questions about Procyon!", style="dim")
+            console.print("Try asking questions about the loaded document!", style="dim")
             console.print("Type 'demo' for sample queries, 'quit' to exit", style="dim")
             
             demo_queries = [
-        "What is Procyon?",
-                "What are the main features of Procyon?",
-                "How does Procyon handle data processing?",
-                "What benchmarks are available in Procyon?",
-                "How do I use Procyon for testing?"
+        "How much smaller is the INT4 model?",
+                "Did INT4 change accuracy compared with FP16?",
+                "What limits the speed-up on CPU?",
+                "Where do most of the errors come from?",
+                "Which dataset and model were used?"
             ]
             
             query_count = 0
@@ -1775,15 +1775,15 @@ def demo(quick, interactive):
             # Quick demo with predefined queries
             demo_queries = [
                 {
-                    "question": "What is Procyon?",
+                    "question": "How much smaller is the INT4 model?",
                     "description": "Basic information query"
                 },
                 {
-                    "question": "What are the main features of Procyon?",
+                    "question": "Did INT4 change accuracy compared with FP16?",
                     "description": "Feature overview query"
                 },
                 {
-                    "question": "How does Procyon handle data processing?",
+                    "question": "What limits the speed-up on CPU?",
                     "description": "Technical details query"
                 }
             ]

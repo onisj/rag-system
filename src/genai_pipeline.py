@@ -1178,7 +1178,7 @@ Examples:
         
         else:
             # Single test query
-            test_question = "What is Procyon?"
+            test_question = "How much smaller is the INT4 model?"
             console.print(f"\nTest Query: {test_question}", style="blue")
             console.print("=" * 50, style="dim")
             

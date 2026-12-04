@@ -1,13 +1,13 @@
 # RAG System - Llama-3.1 8B Instruct with OpenVINO GenAI
 
-A complete **Retrieval-Augmented Generation (RAG)** system that answers questions about the Procyon Guide using Llama-3.1 8B Instruct quantized to INT4 and vector-based search, powered by **OpenVINO GenAI** - Intel's specialized toolkit for generative AI.
+A complete **Retrieval-Augmented Generation (RAG)** system that answers questions about any PDF document using Llama-3.1 8B Instruct quantized to INT4 and vector-based search, powered by **OpenVINO GenAI** - Intel's specialized toolkit for generative AI.
 
 ## Objective
 
 This system implements a production-ready RAG pipeline that:
 
 - Downloads and converts **Llama-3.1 8B Instruct** to **INT4** using **OpenVINO GenAI**
-- Processes the **Procyon Guide PDF** into semantic chunks
+- Processes a PDF document into semantic chunks. The default demo document is our own study paper (`study/2026-12-cpu-quantisation/paper/main.pdf`); the system was first built for UL's Procyon Guide, which is UL's copyrighted document and is not included
 - Creates embeddings and stores them in a **FAISS** vector database
 - Provides a **command-line interface** for querying with streaming responses
 - Runs efficiently on **Windows x86-64** with CPU/GPU support
@@ -238,8 +238,8 @@ cat .env
 # Create data directory structure
 mkdir -p data/raw data/processed_data
 
-# Copy your procyon_guide.pdf to the data/raw/ directory
-# The system expects: data/raw/procyon_guide.pdf
+# The demo uses study/2026-12-cpu-quantisation/paper/main.pdf by default.
+# To index your own PDF, put it in data/raw/ and set PDF_PATH (or pass --pdf-path).
 ```
 
 ### Step 4: Download and Convert Model (INT4 with OpenVINO GenAI)
@@ -276,7 +276,7 @@ python rag_cli.py setup
 
 ```bash
 # Test with a simple query
-python rag_cli.py --query "What is Procyon?"
+python rag_cli.py --query "How much smaller is the INT4 model?"
 
 # Expected output:
 # OpenVINO GenAI RAG system initialized
@@ -291,8 +291,8 @@ python rag_cli.py --query "What is Procyon?"
 python rag_cli.py --query
 
 # You can now ask questions interactively:
-# > What are the main features of Procyon?
-# > How does Procyon handle data processing?
+# > Did INT4 change accuracy compared with FP16?
+# > What limits the speed-up on CPU?
 # > Exit
 ```
 
@@ -300,7 +300,7 @@ python rag_cli.py --query
 
 ```bash
 # Query with custom parameters
-python rag_cli.py --query "Explain Procyon's architecture in detail" \
+python rag_cli.py --query "Explain the study design in detail" \
   --k 10 \
   --max-tokens 1024 \
   --temperature 0.8 \
@@ -765,7 +765,7 @@ ls -la rag_cli.py
 rag_system/
 ├── data/
 │   ├── raw/
-│   │   └── procyon_guide.pdf     # Your input PDF
+│   │   └── your_document.pdf     # Your own PDF (optional)
 │   └── processed_data/           # Processed data and vector store
 │       ├── chunks.json           # Text chunks
 │       └── vector_store/         # FAISS index and embeddings
@@ -805,7 +805,7 @@ You now have a fully functional RAG system with OpenVINO GenAI!
 rag_system/
 ├── data/
 │   ├── raw/
-│   │   └── procyon_guide.pdf     # Source document
+│   │   └── your_document.pdf     # Your own PDF (optional)
 │   └── processed_data/           # Processed data and vector store
 │       ├── chunks.json           # Text chunks
 │       └── vector_store/         # FAISS index
@@ -862,13 +862,13 @@ rag_system/
 ### Basic Query
 
 ```bash
-python rag_cli.py query "What is Procyon?"
+python rag_cli.py query "How much smaller is the INT4 model?"
 ```
 
 ### Advanced Query with Parameters
 
 ```bash
-python rag_cli.py --query "Explain the main features of Procyon in detail" \
+python rag_cli.py --query "Explain the main results in detail" \
   --k 10 \
   --max-tokens 1024 \
   --temperature 0.8
@@ -899,7 +899,7 @@ python src/genai_model_converter.py --model-name meta-llama/Llama-3.1-8B-Instruc
 #### PDF Processing
 
 ```bash
-python rag_cli.py setup --pdf-path data/raw/procyon_guide.pdf
+python rag_cli.py setup --pdf-path study/2026-12-cpu-quantisation/paper/main.pdf
 ```
 
 #### Vector Store Operations
@@ -915,7 +915,7 @@ python src/vector_store.py --load-dir vector_store --query "test query"
 #### RAG Engine Testing
 
 ```bash
-python rag_cli.py --query "What is Procyon?" \
+python rag_cli.py --query "How much smaller is the INT4 model?" \
   --model-path models/llama-3.1-8b-int4-genai/model.xml \
   --vector-store-path vector_store
 ```
@@ -1080,7 +1080,7 @@ This project **fully complies** with the UL Benchmarks technical test requiremen
 - **Vector Database**: FAISS implementation with sentence-transformers  
 - **CLI Application**: Rich command-line interface with interactive mode  
 - **Python Implementation**: Complete Python codebase with modular structure  
-- **PDF Processing**: Processes procyon_guide.pdf as specified  
+- **PDF Processing**: Processes any PDF; originally built for UL's Procyon Guide (not included: UL's copyrighted document)  
 - **Reproducible Scripts**: Model conversion and setup scripts  
 - **Documentation**: Comprehensive setup and usage instructions  
 - **Demo Instructions**: One-command demo scripts for easy testing  
