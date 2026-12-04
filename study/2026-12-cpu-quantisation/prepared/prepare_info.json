@@ -1,0 +1,18 @@
+{
+  "n_validation_rows": 10570,
+  "n_unique_paragraphs": 2067,
+  "n_sample": 500,
+  "n_warmup": 5,
+  "seed": 20261204,
+  "embedding_shape": [
+    2067,
+    384
+  ],
+  "sha256": {
+    "sample_ids.txt": "d56f5b9442565ca50390f30f8d7390730e060dff1ad556bd1508ab753853f3e3",
+    "warmup_ids.txt": "97e3669ec46ed18eaf9eec94d9d9de71ff961c31c64828745591913b02695486",
+    "questions.json": "7238767bd08459d5b78bb32a9c39e1f643b5eef1731a65fff376d4ebdf04c1d9",
+    "corpus.json": "a0a216d1c20dcd97cc24e1a9d7ae04a267fb8d5b4eb864c5b919eb45070cb0ca",
+    "corpus_emb.npy": "098b590104534b7824e98c0f53550021af68a94fafb02d3f69cd1d2e294ef25c"
+  }
+}

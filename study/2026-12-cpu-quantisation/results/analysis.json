@@ -1,0 +1,453 @@
+{
+  "summaries": {
+    "fp16_retrieved": {
+      "precision": "fp16",
+      "mode": "retrieved",
+      "model_dir": "/home/user/rag-precision/ir/fp16",
+      "started": "2026-12-04T10:12:54+0000",
+      "finished": "2026-12-04T11:11:47+0000",
+      "limit": null,
+      "n": 500,
+      "em": 54.0,
+      "f1": 66.75715872981758,
+      "ttft_ms_median": 4683.08837890625,
+      "ttft_ms_p90": 6231.804833984375,
+      "decode_tok_s_median": 3.491147586682014,
+      "decode_tok_s_n": 500,
+      "n_single_token_outputs": 0,
+      "latency_ms_median": 6271.88726050008,
+      "latency_ms_p90": 9836.272719401131,
+      "latency_ms_mean": 6953.973477197996,
+      "input_tokens_median": 562.5,
+      "generated_tokens_mean": 7.466,
+      "n_hit_max_new_tokens": 2,
+      "recall_at_3": 0.794,
+      "peak_rss_mb": 29742.109375,
+      "rss_after_load_mb": 704.65625,
+      "model_dir_bytes": 16090349550,
+      "model_bin_bytes": 16060522920,
+      "model_load_s": 0.9459886930007997,
+      "retriever_load_s": 8.374027517000286,
+      "first_prompt_input_ids": [
+        128000,
+        128006,
+        9125
+      ],
+      "settings": {
+        "top_k": 3,
+        "max_new_tokens": 32,
+        "threads": 8,
+        "do_sample": false,
+        "device": "CPU"
+      },
+      "versions": {
+        "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+        "python": "3.12.3"
+      },
+      "cpu_properties": {
+        "INFERENCE_PRECISION_HINT": "<Type: 'bfloat16'>",
+        "KV_CACHE_PRECISION": "<Type: 'uint8_t'>"
+      }
+    },
+    "fp16_oracle": {
+      "precision": "fp16",
+      "mode": "oracle",
+      "model_dir": "/home/user/rag-precision/ir/fp16",
+      "started": "2026-12-04T11:11:49+0000",
+      "finished": "2026-12-04T11:44:29+0000",
+      "limit": null,
+      "n": 500,
+      "em": 70.0,
+      "f1": 84.84403442476669,
+      "ttft_ms_median": 2062.7969970703125,
+      "ttft_ms_p90": 3128.1865722656253,
+      "decode_tok_s_median": 3.519898252946975,
+      "decode_tok_s_n": 500,
+      "n_single_token_outputs": 0,
+      "latency_ms_median": 3466.7008369997347,
+      "latency_ms_p90": 5731.397359699986,
+      "latency_ms_mean": 3828.4317594199892,
+      "input_tokens_median": 239.0,
+      "generated_tokens_mean": 6.584,
+      "n_hit_max_new_tokens": 1,
+      "peak_rss_mb": 29550.68359375,
+      "rss_after_load_mb": 203.0546875,
+      "model_dir_bytes": 16090349550,
+      "model_bin_bytes": 16060522920,
+      "model_load_s": 0.8369198339987634,
+      "retriever_load_s": 7.210001058410853e-07,
+      "first_prompt_input_ids": [
+        128000,
+        128006,
+        9125
+      ],
+      "settings": {
+        "top_k": 3,
+        "max_new_tokens": 32,
+        "threads": 8,
+        "do_sample": false,
+        "device": "CPU"
+      },
+      "versions": {
+        "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+        "python": "3.12.3"
+      },
+      "cpu_properties": {
+        "INFERENCE_PRECISION_HINT": "<Type: 'bfloat16'>",
+        "KV_CACHE_PRECISION": "<Type: 'uint8_t'>"
+      }
+    },
+    "int8_retrieved": {
+      "precision": "int8",
+      "mode": "retrieved",
+      "model_dir": "/home/user/rag-precision/ir/int8",
+      "started": "2026-12-04T09:05:17+0000",
+      "finished": "2026-12-04T09:45:02+0000",
+      "limit": null,
+      "n": 500,
+      "em": 53.6,
+      "f1": 66.68070748265204,
+      "ttft_ms_median": 3785.915283203125,
+      "ttft_ms_p90": 4657.97685546875,
+      "decode_tok_s_median": 6.684078128733258,
+      "decode_tok_s_n": 500,
+      "n_single_token_outputs": 0,
+      "latency_ms_median": 4545.748636499866,
+      "latency_ms_p90": 6209.553156000038,
+      "latency_ms_mean": 4696.944671809995,
+      "input_tokens_median": 562.5,
+      "generated_tokens_mean": 7.636,
+      "n_hit_max_new_tokens": 2,
+      "recall_at_3": 0.794,
+      "peak_rss_mb": 16579.2421875,
+      "rss_after_load_mb": 745.9765625,
+      "model_dir_bytes": 8066236510,
+      "model_bin_bytes": 8035958824,
+      "model_load_s": 1.516283944999941,
+      "retriever_load_s": 9.985562852000385,
+      "first_prompt_input_ids": [
+        128000,
+        128006,
+        9125
+      ],
+      "settings": {
+        "top_k": 3,
+        "max_new_tokens": 32,
+        "threads": 8,
+        "do_sample": false,
+        "device": "CPU"
+      },
+      "versions": {
+        "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+        "python": "3.12.3"
+      },
+      "cpu_properties": {
+        "INFERENCE_PRECISION_HINT": "<Type: 'bfloat16'>",
+        "KV_CACHE_PRECISION": "<Type: 'uint8_t'>"
+      }
+    },
+    "int8_oracle": {
+      "precision": "int8",
+      "mode": "oracle",
+      "model_dir": "/home/user/rag-precision/ir/int8",
+      "started": "2026-12-04T09:45:04+0000",
+      "finished": "2026-12-04T10:06:40+0000",
+      "limit": null,
+      "n": 500,
+      "em": 68.8,
+      "f1": 84.06665347238575,
+      "ttft_ms_median": 1610.5991821289062,
+      "ttft_ms_p90": 2476.115771484375,
+      "decode_tok_s_median": 6.717311647433936,
+      "decode_tok_s_n": 500,
+      "n_single_token_outputs": 0,
+      "latency_ms_median": 2361.492806500337,
+      "latency_ms_p90": 3704.0317452995628,
+      "latency_ms_mean": 2565.7258678739963,
+      "input_tokens_median": 239.0,
+      "generated_tokens_mean": 6.634,
+      "n_hit_max_new_tokens": 1,
+      "peak_rss_mb": 15504.8828125,
+      "rss_after_load_mb": 247.41796875,
+      "model_dir_bytes": 8066236510,
+      "model_bin_bytes": 8035958824,
+      "model_load_s": 0.9068445920001977,
+      "retriever_load_s": 7.609996828250587e-07,
+      "first_prompt_input_ids": [
+        128000,
+        128006,
+        9125
+      ],
+      "settings": {
+        "top_k": 3,
+        "max_new_tokens": 32,
+        "threads": 8,
+        "do_sample": false,
+        "device": "CPU"
+      },
+      "versions": {
+        "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+        "python": "3.12.3"
+      },
+      "cpu_properties": {
+        "INFERENCE_PRECISION_HINT": "<Type: 'bfloat16'>",
+        "KV_CACHE_PRECISION": "<Type: 'uint8_t'>"
+      }
+    },
+    "int4_retrieved": {
+      "precision": "int4",
+      "mode": "retrieved",
+      "model_dir": "/home/user/rag-precision/ir/int4",
+      "started": "2026-12-04T08:01:56+0000",
+      "finished": "2026-12-04T08:43:02+0000",
+      "limit": null,
+      "n": 500,
+      "em": 54.8,
+      "f1": 67.66037915089402,
+      "ttft_ms_median": 4007.0498046875,
+      "ttft_ms_p90": 5287.776025390625,
+      "decode_tok_s_median": 8.784019588634619,
+      "decode_tok_s_n": 500,
+      "n_single_token_outputs": 0,
+      "latency_ms_median": 4694.394175000014,
+      "latency_ms_p90": 6427.524072899922,
+      "latency_ms_mean": 4849.7780450260025,
+      "input_tokens_median": 562.5,
+      "generated_tokens_mean": 7.474,
+      "n_hit_max_new_tokens": 4,
+      "recall_at_3": 0.794,
+      "peak_rss_mb": 12299.48828125,
+      "rss_after_load_mb": 1578.62109375,
+      "model_dir_bytes": 5490057785,
+      "model_bin_bytes": 5459614824,
+      "model_load_s": 2.1040926179999957,
+      "retriever_load_s": 10.263721879000002,
+      "first_prompt_input_ids": [
+        128000,
+        128006,
+        9125
+      ],
+      "settings": {
+        "top_k": 3,
+        "max_new_tokens": 32,
+        "threads": 8,
+        "do_sample": false,
+        "device": "CPU"
+      },
+      "versions": {
+        "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+        "python": "3.12.3"
+      },
+      "cpu_properties": {
+        "INFERENCE_PRECISION_HINT": "<Type: 'bfloat16'>",
+        "KV_CACHE_PRECISION": "<Type: 'uint8_t'>"
+      }
+    },
+    "int4_oracle": {
+      "precision": "int4",
+      "mode": "oracle",
+      "model_dir": "/home/user/rag-precision/ir/int4",
+      "started": "2026-12-04T08:43:04+0000",
+      "finished": "2026-12-04T09:02:00+0000",
+      "limit": null,
+      "n": 500,
+      "em": 72.2,
+      "f1": 86.10756755829982,
+      "ttft_ms_median": 1638.8225708007812,
+      "ttft_ms_p90": 2195.5594482421875,
+      "decode_tok_s_median": 8.87825468397416,
+      "decode_tok_s_n": 500,
+      "n_single_token_outputs": 0,
+      "latency_ms_median": 2102.364634000196,
+      "latency_ms_p90": 2998.0369213000818,
+      "latency_ms_mean": 2238.3032527540076,
+      "input_tokens_median": 239.0,
+      "generated_tokens_mean": 6.316,
+      "n_hit_max_new_tokens": 1,
+      "peak_rss_mb": 11154.8359375,
+      "rss_after_load_mb": 1082.625,
+      "model_dir_bytes": 5490057785,
+      "model_bin_bytes": 5459614824,
+      "model_load_s": 1.586098557999776,
+      "retriever_load_s": 7.40999894333072e-07,
+      "first_prompt_input_ids": [
+        128000,
+        128006,
+        9125
+      ],
+      "settings": {
+        "top_k": 3,
+        "max_new_tokens": 32,
+        "threads": 8,
+        "do_sample": false,
+        "device": "CPU"
+      },
+      "versions": {
+        "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+        "python": "3.12.3"
+      },
+      "cpu_properties": {
+        "INFERENCE_PRECISION_HINT": "<Type: 'bfloat16'>",
+        "KV_CACHE_PRECISION": "<Type: 'uint8_t'>"
+      }
+    }
+  },
+  "comparisons": {
+    "int8_minus_fp16_retrieved": {
+      "f1": {
+        "diff": -0.07645124716553284,
+        "ci95": [
+          -0.6666666666666665,
+          0.5988996598639456
+        ],
+        "n": 500,
+        "resamples": 10000,
+        "seed": 20261204,
+        "n_better": 2,
+        "n_worse": 7,
+        "n_same": 491
+      },
+      "em": {
+        "diff": -0.4,
+        "ci95": [
+          -1.4,
+          0.6
+        ],
+        "n": 500,
+        "resamples": 10000,
+        "seed": 20261204,
+        "n_better": 2,
+        "n_worse": 4,
+        "n_same": 494
+      },
+      "prediction_identical_to_fp16": 460
+    },
+    "int4_minus_fp16_retrieved": {
+      "f1": {
+        "diff": 0.9032204210764583,
+        "ci95": [
+          -0.47702203769599283,
+          2.301006518636162
+        ],
+        "n": 500,
+        "resamples": 10000,
+        "seed": 20261204,
+        "n_better": 28,
+        "n_worse": 18,
+        "n_same": 454
+      },
+      "em": {
+        "diff": 0.8,
+        "ci95": [
+          -1.2,
+          2.8
+        ],
+        "n": 500,
+        "resamples": 10000,
+        "seed": 20261204,
+        "n_better": 14,
+        "n_worse": 10,
+        "n_same": 476
+      },
+      "prediction_identical_to_fp16": 358
+    },
+    "int8_minus_fp16_oracle": {
+      "f1": {
+        "diff": -0.7773809523809523,
+        "ci95": [
+          -1.5057142857142856,
+          -0.17666666666666667
+        ],
+        "n": 500,
+        "resamples": 10000,
+        "seed": 20261204,
+        "n_better": 2,
+        "n_worse": 8,
+        "n_same": 490
+      },
+      "em": {
+        "diff": -1.2,
+        "ci95": [
+          -2.4,
+          -0.2
+        ],
+        "n": 500,
+        "resamples": 10000,
+        "seed": 20261204,
+        "n_better": 1,
+        "n_worse": 7,
+        "n_same": 492
+      },
+      "prediction_identical_to_fp16": 474
+    },
+    "int4_minus_fp16_oracle": {
+      "f1": {
+        "diff": 1.2635331335331335,
+        "ci95": [
+          0.019811410811410596,
+          2.5316469918969915
+        ],
+        "n": 500,
+        "resamples": 10000,
+        "seed": 20261204,
+        "n_better": 31,
+        "n_worse": 13,
+        "n_same": 456
+      },
+      "em": {
+        "diff": 2.2,
+        "ci95": [
+          0.2,
+          4.4
+        ],
+        "n": 500,
+        "resamples": 10000,
+        "seed": 20261204,
+        "n_better": 20,
+        "n_worse": 9,
+        "n_same": 471
+      },
+      "prediction_identical_to_fp16": 389
+    }
+  },
+  "ratios": {
+    "int8_over_fp16_retrieved": {
+      "latency_median": 0.7247816243650747,
+      "latency_p90": 0.6312912759883399,
+      "ttft_median": 0.8084227708056488,
+      "decode_tok_s_median": 1.9145790783041072,
+      "peak_rss": 0.557433300323878,
+      "model_dir_bytes": 0.5013089669018409
+    },
+    "int4_over_fp16_retrieved": {
+      "latency_median": 0.7484819130224151,
+      "latency_p90": 0.6534511858564301,
+      "ttft_median": 0.8556425761119971,
+      "decode_tok_s_median": 2.5160837147486363,
+      "peak_rss": 0.41353786061954456,
+      "model_dir_bytes": 0.34120189669838463
+    },
+    "int8_over_fp16_oracle": {
+      "latency_median": 0.6811931336261761,
+      "latency_p90": 0.6462702745658963,
+      "ttft_median": 0.7807841413461236,
+      "decode_tok_s_median": 1.90838233514562,
+      "peak_rss": 0.5246877881288438,
+      "model_dir_bytes": 0.5013089669018409
+    },
+    "int4_over_fp16_oracle": {
+      "latency_median": 0.6064453591039292,
+      "latency_p90": 0.5230900482281369,
+      "ttft_median": 0.7944662383784342,
+      "decode_tok_s_median": 2.5223043525593365,
+      "peak_rss": 0.3774814853981672,
+      "model_dir_bytes": 0.34120189669838463
+    }
+  }
+}
