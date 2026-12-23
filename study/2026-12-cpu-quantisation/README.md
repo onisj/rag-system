@@ -27,5 +27,6 @@ Neither quantised model showed a detectable change in F1. See `results.md` for t
 
 - **Code in this folder:** MIT licence (see `LICENSE` in this folder).
 - **SQuAD v1.1 text in `results/`:** question and paragraph identifiers and question text come from SQuAD v1.1 (Rajpurkar et al., 2016), licensed CC BY-SA 4.0.
+- **Analysis plan, results and per-question outputs** (`plan.md`, `results.md`, `results/`, `prepared/`): © 2026 The Elixirs Lab Ltd, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Share-alike, because they contain SQuAD v1.1 text.
 - **Model:** Built with Llama. Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. No model weights are stored here.
 - **The rest of this repository** (the original RAG system) is separate from this study. The Procyon Guide PDF it was built around belongs to UL Solutions and is not included; obtain it from UL.
